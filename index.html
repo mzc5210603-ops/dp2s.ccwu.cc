@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工具箱 · TOOLKIT</title>
+<meta name="description" content="十款纯前端实用工具：JSON、Base64、URL、时间戳、密码、文本统计、颜色、正则、UUID、大小写转换。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23FCFBF9'/><path d='M8 9h16v3H8zm0 5h16v3H8zm0 5h10v3H8z' fill='%23B76E79'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button class="menu-toggle" id="menuToggle" aria-label="打开菜单"><span></span><span></span><span></span></button>
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-mark">T</div>
+    <div class="brand-text"><strong>工具箱</strong><span>TOOLKIT</span></div>
+  </div>
+  <nav class="tool-nav">
+    <button class="nav-item active" data-tool="json"><span class="nav-num">01</span><span class="nav-name">JSON 格式化</span></button>
+    <button class="nav-item" data-tool="base64"><span class="nav-num">02</span><span class="nav-name">Base64</span></button>
+    <button class="nav-item" data-tool="url"><span class="nav-num">03</span><span class="nav-name">URL 编解码</span></button>
+    <button class="nav-item" data-tool="time"><span class="nav-num">04</span><span class="nav-name">时间戳转换</span></button>
+    <button class="nav-item" data-tool="pass"><span class="nav-num">05</span><span class="nav-name">密码生成器</span></button>
+    <button class="nav-item" data-tool="count"><span class="nav-num">06</span><span class="nav-name">文本统计</span></button>
+    <button class="nav-item" data-tool="color"><span class="nav-num">07</span><span class="nav-name">颜色转换</span></button>
+    <button class="nav-item" data-tool="regex"><span class="nav-num">08</span><span class="nav-name">正则测试</span></button>
+    <button class="nav-item" data-tool="uuid"><span class="nav-num">09</span><span class="nav-name">UUID 生成</span></button>
+    <button class="nav-item" data-tool="case"><span class="nav-num">10</span><span class="nav-name">大小写转换</span></button>
+  </nav>
+  <div class="sidebar-foot"><span>LOCAL · PRIVATE · INSTANT</span></div>
+</aside>
+
+<main class="main">
+
+  <!-- 01 JSON -->
+  <section class="panel active" id="panel-json">
+    <header class="panel-head"><span class="panel-num">01</span><h1>JSON 格式化</h1><p>美化或压缩 JSON 字符串</p></header>
+    <div class="panel-body">
+      <div class="toolbar"><button class="btn primary" id="jsonBeautify">美化</button><button class="btn" id="jsonMinify">压缩</button><button class="btn ghost" id="jsonClear">清空</button></div>
+      <div class="two-col">
+        <div class="field"><label>输入</label><textarea id="jsonInput" spellcheck="false" placeholder='粘贴 JSON，例如 {"name":"value"}'></textarea></div>
+        <div class="field"><label>输出 <button class="copy-btn" data-copy="jsonOutput">复制</button></label><textarea id="jsonOutput" spellcheck="false" readonly></textarea></div>
+      </div>
+      <div class="status" id="jsonStatus"></div>
+    </div>
+  </section>
+
+  <!-- 02 Base64 -->
+  <section class="panel" id="panel-base64">
+    <header class="panel-head"><span class="panel-num">02</span><h1>Base64 编解码</h1><p>支持中文与 UTF-8 字符</p></header>
+    <div class="panel-body">
+      <div class="toolbar"><button class="btn primary" id="b64Encode">编码 →</button><button class="btn" id="b64Decode">← 解码</button><button class="btn ghost" id="b64Swap">⇅ 交换</button></div>
+      <div class="two-col">
+        <div class="field"><label>原文</label><textarea id="b64Input" spellcheck="false" placeholder="输入要编码的文本或 Base64 字符串"></textarea></div>
+        <div class="field"><label>结果 <button class="copy-btn" data-copy="b64Output">复制</button></label><textarea id="b64Output" spellcheck="false" readonly></textarea></div>
+      </div>
+      <div class="status" id="b64Status"></div>
+    </div>
+  </section>
+
+  <!-- 03 URL -->
+  <section class="panel" id="panel-url">
+    <header class="panel-head"><span class="panel-num">03</span><h1>URL 编解码</h1><p>encodeURIComponent / decodeURIComponent</p></header>
+    <div class="panel-body">
+      <div class="toolbar"><button class="btn primary" id="urlEncode">编码 →</button><button class="btn" id="urlDecode">← 解码</button><button class="btn ghost" id="urlClear">清空</button></div>
+      <div class="two-col">
+        <div class="field"><label>输入</label><textarea id="urlInput" spellcheck="false" placeholder="输入需要编码或解码的文本"></textarea></div>
+        <div class="field"><label>结果 <button class="copy-btn" data-copy="urlOutput">复制</button></label><textarea id="urlOutput" spellcheck="false" readonly></textarea></div>
+      </div>
+      <div class="status" id="urlStatus"></div>
+    </div>
+  </section>
+
+  <!-- 04 时间戳 -->
+  <section class="panel" id="panel-time">
+    <header class="panel-head"><span class="panel-num">04</span><h1>时间戳转换</h1><p>Unix 时间戳与日期时间互转</p></header>
+    <div class="panel-body">
+      <div class="time-now"><span class="label">当前时间戳</span><strong id="tsNow">—</strong><button class="copy-btn" data-copy="tsNow">复制</button></div>
+      <div class="two-col">
+        <div class="field"><label>时间戳（秒 / 毫秒）</label><input type="text" id="tsInput" spellcheck="false" placeholder="例如 1700000000"><div class="result-line" id="tsToDate">—</div></div>
+        <div class="field"><label>日期时间</label><input type="text" id="dateInput" spellcheck="false" placeholder="例如 2026-12-04 00:00:00"><div class="result-line" id="dateToTs">—</div></div>
+      </div>
+      <div class="toolbar"><button class="btn primary" id="tsConvert">转换时间戳</button><button class="btn" id="dateConvert">转换日期</button></div>
+    </div>
+  </section>
+
+  <!-- 05 密码 -->
+  <section class="panel" id="panel-pass">
+    <header class="panel-head"><span class="panel-num">05</span><h1>密码生成器</h1><p>使用浏览器加密随机数生成</p></header>
+    <div class="panel-body">
+      <div class="pass-display"><strong id="passValue">—</strong><button class="copy-btn" data-copy="passValue">复制</button></div>
+      <div class="pass-controls">
+        <div class="ctrl-row"><label>长度</label><input type="range" id="passLen" min="6" max="64" value="20"><output id="passLenOut">20</output></div>
+        <div class="ctrl-row checks">
+          <label><input type="checkbox" id="passUpper" checked> 大写字母</label>
+          <label><input type="checkbox" id="passLower" checked> 小写字母</label>
+          <label><input type="checkbox" id="passDigit" checked> 数字</label>
+          <label><input type="checkbox" id="passSymbol"> 符号</label>
+        </div>
+      </div>
+      <div class="toolbar"><button class="btn primary" id="passGenerate">生成密码</button><button class="btn" id="passAgain">再生成一次</button></div>
+    </div>
+  </section>
+
+  <!-- 06 文本统计 -->
+  <section class="panel" id="panel-count">
+    <header class="panel-head"><span class="panel-num">06</span><h1>文本统计</h1><p>字符、词数、行数与字节数</p></header>
+    <div class="panel-body">
+      <div class="field"><label>文本</label><textarea id="countInput" spellcheck="false" placeholder="粘贴或输入文本，实时统计"></textarea></div>
+      <div class="stat-grid">
+        <div class="stat"><span>总字符</span><strong id="stChars">0</strong></div>
+        <div class="stat"><span>不含空格</span><strong id="stNoSpace">0</strong></div>
+        <div class="stat"><span>单词数</span><strong id="stWords">0</strong></div>
+        <div class="stat"><span>行数</span><strong id="stLines">0</strong></div>
+        <div class="stat"><span>段落数</span><strong id="stParas">0</strong></div>
+        <div class="stat"><span>字节数</span><strong id="stBytes">0</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 颜色 -->
+  <section class="panel" id="panel-color">
+    <header class="panel-head"><span class="panel-num">07</span><h1>颜色转换</h1><p>HEX · RGB · HSL 互转</p></header>
+    <div class="panel-body">
+      <div class="color-preview" id="colorPreview"></div>
+      <div class="color-fields">
+        <div class="field"><label>HEX</label><input type="text" id="colorHex" spellcheck="false" placeholder="#B76E79"></div>
+        <div class="field"><label>RGB</label><input type="text" id="colorRgb" spellcheck="false" placeholder="183, 110, 121"></div>
+        <div class="field"><label>HSL</label><input type="text" id="colorHsl" spellcheck="false" placeholder="353, 29%, 57%"></div>
+      </div>
+      <div class="toolbar"><button class="btn primary" id="colorApply">应用 HEX</button><button class="btn" id="colorRandom">随机颜色</button></div>
+    </div>
+  </section>
+
+  <!-- 08 正则 -->
+  <section class="panel" id="panel-regex">
+    <header class="panel-head"><span class="panel-num">08</span><h1>正则测试</h1><p>实时高亮匹配结果</p></header>
+    <div class="panel-body">
+      <div class="regex-top">
+        <div class="field"><label>表达式</label><input type="text" id="regexPattern" spellcheck="false" placeholder="例如 \b\w+@\w+\.\w+\b"></div>
+        <div class="field small"><label>修饰符</label><input type="text" id="regexFlags" spellcheck="false" value="g" placeholder="g i m s"></div>
+      </div>
+      <div class="field"><label>测试文本</label><textarea id="regexText" spellcheck="false" placeholder="输入待匹配的文本"></textarea></div>
+      <div class="regex-result" id="regexResult">匹配结果将显示在这里</div>
+    </div>
+  </section>
+
+  <!-- 09 UUID -->
+  <section class="panel" id="panel-uuid">
+    <header class="panel-head"><span class="panel-num">09</span><h1>UUID 生成</h1><p>基于 crypto.randomUUID 的 v4 标识</p></header>
+    <div class="panel-body">
+      <div class="ctrl-row"><label>生成数量</label><input type="range" id="uuidCount" min="1" max="50" value="10"><output id="uuidCountOut">10</output></div>
+      <div class="toolbar"><button class="btn primary" id="uuidGenerate">生成 UUID</button><button class="btn" id="uuidCopyAll">复制全部</button></div>
+      <div class="field"><label>结果</label><textarea id="uuidOutput" spellcheck="false" readonly></textarea></div>
+    </div>
+  </section>
+
+  <!-- 10 大小写 -->
+  <section class="panel" id="panel-case">
+    <header class="panel-head"><span class="panel-num">10</span><h1>大小写转换</h1><p>多种命名格式一键切换</p></header>
+    <div class="panel-body">
+      <div class="field"><label>输入</label><textarea id="caseInput" spellcheck="false" placeholder="输入文本，例如 hello world example"></textarea></div>
+      <div class="case-grid">
+        <button class="case-btn" data-case="upper">全大写 <span id="caseUpper">—</span></button>
+        <button class="case-btn" data-case="lower">全小写 <span id="caseLower">—</span></button>
+        <button class="case-btn" data-case="title">首字母大写 <span id="caseTitle">—</span></button>
+        <button class="case-btn" data-case="camel">camelCase <span id="caseCamel">—</span></button>
+        <button class="case-btn" data-case="snake">snake_case <span id="caseSnake">—</span></button>
+        <button class="case-btn" data-case="kebab">kebab-case <span id="caseKebab">—</span></button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
